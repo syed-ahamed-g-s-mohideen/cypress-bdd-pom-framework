@@ -1,0 +1,7 @@
+{
+    "nonGlobalStepDefinitions": true,
+    "stepDefinitions": [
+        "cypress/support/stepDefinitions/**/*.{js,ts}",
+        "cypress/support/stepDefinitions/*.{js,ts}"
+    ]
+}
