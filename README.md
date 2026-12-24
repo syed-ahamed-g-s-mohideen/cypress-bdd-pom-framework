@@ -45,9 +45,9 @@ cypress.config.js                          Cypress, the preprocessor and esbuild
 jsconfig.json                              import aliases (@pages/...)
 ```
 
-- **A step definition never calls `cy`.** A lint rule enforces it, so a changed page is fixed in one place.
-- **Test data is in the feature**, as step arguments and data tables.
-- **Imports use aliases**, such as `@pages/cartPage/cartPage.js`.
+- A step definition never calls `cy`. A lint rule enforces it, so a changed page is fixed in one place.
+- Test data is in the feature, as step arguments and data tables.
+- Imports use aliases, such as `@pages/cartPage/cartPage.js`.
 
 ## Continuous integration
 
