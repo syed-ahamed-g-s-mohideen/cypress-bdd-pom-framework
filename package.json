@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Cypress end-to-end tests written as Cucumber features, with page objects",
-  "author": "Syed Mohideen",
+  "author": "Syed Ahamed G S Mohideen",
   "license": "MIT",
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
