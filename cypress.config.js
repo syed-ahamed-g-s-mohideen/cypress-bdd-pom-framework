@@ -1,23 +1,26 @@
-const { defineConfig } = require("cypress");
-const createBundler = require("@bahmutov/cypress-esbuild-preprocessor");
-const { addCucumberPreprocessorPlugin } = require("@badeball/cypress-cucumber-preprocessor");
-const { createEsbuildPlugin } = require("@badeball/cypress-cucumber-preprocessor/esbuild");
+import { addCucumberPreprocessorPlugin } from '@badeball/cypress-cucumber-preprocessor';
+import { createEsbuildPlugin } from '@badeball/cypress-cucumber-preprocessor/esbuild';
+import createBundler from '@bahmutov/cypress-esbuild-preprocessor';
+import { defineConfig } from 'cypress';
 
-module.exports = defineConfig({
-  e2e: {
-    async setupNodeEvents(on, config) {
-      // This is required for the preprocessor to be able to generate JSON reports after each run, and more,
-      await addCucumberPreprocessorPlugin(on, config);
-      on("file:preprocessor", createBundler({ plugins: [createEsbuildPlugin(config)] }));
-      // Make sure to return the config object as it might have been modified by the plugin.
-      return config;
-    },
-    pageLoadTimeout: 10000,
+export default defineConfig({
+    viewportWidth: 1366,
+    viewportHeight: 768,
     defaultCommandTimeout: 10000,
-    execTimeout: 10000,
-    taskTimeout: 10000,
-    requestTimeout: 10000,
-    requestTimeout: 10000,
-    specPattern: '**/*.feature',
-  },
+    pageLoadTimeout: 60000,
+    video: false,
+    e2e: {
+        baseUrl: 'https://rahulshettyacademy.com/angularpractice/',
+        specPattern: 'cypress/e2e/**/*.feature',
+        supportFile: false,
+        async setupNodeEvents(on, config) {
+            // Adds the Cucumber events: tag filtering and the HTML report.
+            await addCucumberPreprocessorPlugin(on, config);
+            on('file:preprocessor', createBundler({
+                plugins: [createEsbuildPlugin(config)],
+                tsconfig: 'jsconfig.json',
+            }));
+            return config;
+        },
+    },
 });
