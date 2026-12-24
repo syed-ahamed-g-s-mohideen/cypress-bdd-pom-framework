@@ -1,0 +1,76 @@
+name: CI
+
+on:
+    push:
+    pull_request:
+    schedule:
+        - cron: '30 3 * * 1' # Mondays, 03:30 UTC
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    lint:
+        name: Lint
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        env:
+            CYPRESS_INSTALL_BINARY: 0
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  check-latest: true
+                  cache: npm
+            - run: npm ci
+            - run: npm run lint
+
+    smoke:
+        name: Cypress smoke
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        needs: lint
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  check-latest: true
+            - uses: cypress-io/github-action@v7
+              with:
+                  command: npm run cy:smoke
+            - uses: actions/upload-artifact@v7
+              if: failure()
+              with:
+                  name: screenshots
+                  path: cypress/screenshots
+                  if-no-files-found: ignore
+
+    full:
+        name: Cypress full run
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        needs: lint
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  check-latest: true
+            - uses: cypress-io/github-action@v7
+              with:
+                  command: npm run cy:run
+            - uses: actions/upload-artifact@v7
+              if: failure()
+              with:
+                  name: screenshots
+                  path: cypress/screenshots
+                  if-no-files-found: ignore

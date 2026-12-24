@@ -1,5 +1,7 @@
 # Cypress BDD and Page Object framework
 
+[![CI](https://github.com/syed-ahamed-g-s-mohideen/cypress-bdd-pom-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/syed-ahamed-g-s-mohideen/cypress-bdd-pom-framework/actions/workflows/ci.yml)
+
 End-to-end tests written as Cucumber features and run by Cypress, with page objects for everything that touches the
 browser. They cover buying phones on the public
 [ProtoCommerce practice shop](https://rahulshettyacademy.com/angularpractice/shop). No account or key is needed.
@@ -46,6 +48,11 @@ jsconfig.json                              import aliases (@pages/...)
 - **A step definition never calls `cy`.** A lint rule enforces it, so a changed page is fixed in one place.
 - **Test data is in the feature**, as step arguments and data tables.
 - **Imports use aliases**, such as `@pages/cartPage/cartPage.js`.
+
+## Continuous integration
+
+GitHub Actions lints and runs the `@smoke` scenarios on every push and pull request. Every scenario runs on Mondays, or
+when started by hand. Screenshots of failures are attached to the run.
 
 ## Limits
 
