@@ -14,7 +14,7 @@ Feature: Buying phones from the shop
             | iphone X       |
             | Samsung Note 8 |
 
-    @regression
+    @smoke @regression
     Scenario: The shopper orders the phones for delivery
         When I check out
         And I choose "India" as the delivery country
