@@ -11,8 +11,6 @@ When('I continue shopping', () => cartPage.continueShopping());
 
 When('I check out', () => cartPage.checkout());
 
-Then('the cart lists these products:', (table) => cartPage.shouldList(table.raw().flat()));
-
 Then('the cart lists these items:', (table) => {
     const items = table.hashes().map((row) => ({
         product: row.product,

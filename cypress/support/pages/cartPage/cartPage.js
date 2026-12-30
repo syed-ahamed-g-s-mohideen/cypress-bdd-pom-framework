@@ -13,17 +13,6 @@ function parseAmount(text) {
 /** The cart, listing the products, quantities, prices and totals before checkout. */
 class CartPage {
     /**
-     * Checks that the cart lists exactly these products, in this order.
-     * @param {string[]} products - The expected product names.
-     */
-    shouldList(products) {
-        cy.get(selectors.productName).should(($names) => {
-            const names = Array.from($names, (name) => name.textContent.trim());
-            expect(names).to.deep.equal(products);
-        });
-    }
-
-    /**
      * Checks that the cart lists exactly these items with their quantities, unit prices and row totals.
      * @param {Array<{product: string, quantity: number, price: number, total: number}>} expectedItems - Expected cart rows.
      */

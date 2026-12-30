@@ -11,7 +11,8 @@ and delivery, and shopper registration. No account or key is needed.
 
 - `cypress/e2e/shop/cart.feature` — quantity recalculations (`Scenario Outline`), item removal with multi-column data
   tables, empty-cart totals and continuing shopping.
-- `cypress/e2e/shop/checkout.feature` — reviewing added phones and placing a delivery order.
+- `cypress/e2e/shop/checkout.feature` — cart quantities, unit prices and totals, placing a delivery order, and
+  unsupported delivery countries.
 - `cypress/e2e/registration/registration.feature` — shopper registration, validation errors (`Scenario Outline`) and
   disabled employment options.
 
@@ -68,4 +69,6 @@ GitHub Pages.
 
 ## Limits
 
-The shop belongs to someone else. When it is down or changes, the tests fail.
+The shop belongs to someone else. When it is down or changes, the tests fail. Its delivery form also submits without
+requiring the terms checkbox to be ticked, so checkout negative coverage checks unsupported delivery countries while
+form validation refusals live in `registration.feature`.

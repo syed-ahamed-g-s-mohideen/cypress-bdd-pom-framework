@@ -14,6 +14,21 @@ class DeliveryPage {
         cy.get(selectors.countryInput).should('have.value', country);
     }
 
+    /**
+     * Types a country into the delivery search box and waits for suggestions to finish loading.
+     * @param {string} country - The country name to search for.
+     */
+    searchCountry(country) {
+        cy.get(selectors.countryInput).type(country);
+        cy.get(selectors.loadingSpinner).should('be.visible');
+        cy.get(selectors.loadingSpinner).should('not.exist');
+    }
+
+    /** Checks that no delivery country suggestions are offered. */
+    shouldOfferNoCountries() {
+        cy.get(selectors.countrySuggestion).should('not.exist');
+    }
+
     /** Ticks the terms and conditions box. */
     acceptTerms() {
         // The box is drawn on the label, whose middle is a link that opens the terms, so click its left edge.
