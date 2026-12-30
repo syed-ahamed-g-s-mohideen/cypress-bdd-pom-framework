@@ -19,6 +19,15 @@ class ShopPage {
     openCart() {
         cy.get(selectors.cartButton).click();
     }
+
+    /**
+     * Checks that the shop is displayed with the expected cart badge count.
+     * @param {number} count - Expected number of items shown on the cart button.
+     */
+    shouldShowCartCount(count) {
+        cy.get(selectors.productCard).should('be.visible');
+        cy.get(selectors.cartButton).should('contain.text', `Checkout ( ${count} )`);
+    }
 }
 
 export default new ShopPage();

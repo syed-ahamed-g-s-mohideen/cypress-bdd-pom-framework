@@ -3,8 +3,17 @@
 [![CI](https://github.com/syed-ahamed-g-s-mohideen/cypress-bdd-pom-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/syed-ahamed-g-s-mohideen/cypress-bdd-pom-framework/actions/workflows/ci.yml)
 
 End-to-end tests written as Cucumber features and run by Cypress, with page objects for everything that touches the
-browser. They cover buying phones on the public
-[ProtoCommerce practice shop](https://rahulshettyacademy.com/angularpractice/shop). No account or key is needed.
+browser. They document the business rules of the public
+[ProtoCommerce practice shop](https://rahulshettyacademy.com/angularpractice/shop) — cart pricing and edits, checkout
+and delivery, and shopper registration. No account or key is needed.
+
+## What is covered
+
+- `cypress/e2e/shop/cart.feature` — quantity recalculations (`Scenario Outline`), item removal with multi-column data
+  tables, empty-cart totals and continuing shopping.
+- `cypress/e2e/shop/checkout.feature` — reviewing added phones and placing a delivery order.
+- `cypress/e2e/registration/registration.feature` — shopper registration, validation errors (`Scenario Outline`) and
+  disabled employment options.
 
 ## Tools
 
