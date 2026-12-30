@@ -13,8 +13,10 @@ Given('I have added these products to the cart:', (table) => {
     table.raw().flat().forEach((product) => shopPage.addToCart(product));
 });
 
-When('I add these products to the cart:', (table) => {
+Given('my cart holds:', (table) => {
+    shopPage.open();
     table.raw().flat().forEach((product) => shopPage.addToCart(product));
+    shopPage.openCart();
 });
 
 When('I open the cart', () => shopPage.openCart());
