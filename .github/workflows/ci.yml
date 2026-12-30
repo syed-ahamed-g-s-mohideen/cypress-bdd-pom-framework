@@ -47,6 +47,12 @@ jobs:
               with:
                   command: npm run cy:smoke
             - uses: actions/upload-artifact@v7
+              if: always()
+              with:
+                  name: cucumber-report
+                  path: cypress/reports/cucumber.html
+                  if-no-files-found: ignore
+            - uses: actions/upload-artifact@v7
               if: failure()
               with:
                   name: screenshots
@@ -59,6 +65,8 @@ jobs:
         needs: lint
         runs-on: ubuntu-latest
         timeout-minutes: 15
+        outputs:
+            has_report: ${{ steps.prepare_pages.outputs.has_report }}
         steps:
             - uses: actions/checkout@v7
             - uses: actions/setup-node@v7
@@ -69,8 +77,46 @@ jobs:
               with:
                   command: npm run cy:run
             - uses: actions/upload-artifact@v7
+              if: always()
+              with:
+                  name: cucumber-report
+                  path: cypress/reports/cucumber.html
+                  if-no-files-found: ignore
+            - uses: actions/upload-artifact@v7
               if: failure()
               with:
                   name: screenshots
                   path: cypress/screenshots
                   if-no-files-found: ignore
+            - name: Prepare GitHub Pages report
+              id: prepare_pages
+              if: always()
+              run: |
+                  if [ -f cypress/reports/cucumber.html ]; then
+                      mkdir -p pages-report
+                      cp cypress/reports/cucumber.html pages-report/index.html
+                      echo "has_report=true" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "has_report=false" >> "$GITHUB_OUTPUT"
+                  fi
+            - uses: actions/upload-pages-artifact@v5
+              if: always() && steps.prepare_pages.outputs.has_report == 'true'
+              with:
+                  path: pages-report
+
+    publish_report:
+        name: Publish Cucumber report
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.full.outputs.has_report == 'true'
+        needs: full
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v5

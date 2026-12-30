@@ -40,7 +40,8 @@ npm run cy:run          # every scenario, headless
 | `npm run lint` | checks the code |
 | `npm test` | lint, then every scenario |
 
-Each run writes a Cucumber report to `cypress/reports/cucumber.html`.
+Each run writes a Cucumber report to `cypress/reports/cucumber.html`. The latest published run is available as a
+[live Cucumber report](https://syed-ahamed-g-s-mohideen.github.io/cypress-bdd-pom-framework/).
 
 ## How it is organised
 
@@ -61,7 +62,9 @@ jsconfig.json                              import aliases (@pages/...)
 ## Continuous integration
 
 GitHub Actions lints and runs the `@smoke` scenarios on every push and pull request. Every scenario runs on Mondays, or
-when started by hand. Screenshots of failures are attached to the run.
+when started by hand. The Cucumber HTML report is attached to every run, screenshots are attached on failure, and the
+full run publishes the [live Cucumber report](https://syed-ahamed-g-s-mohideen.github.io/cypress-bdd-pom-framework/) to
+GitHub Pages.
 
 ## Limits
 
