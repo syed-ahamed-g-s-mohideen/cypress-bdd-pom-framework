@@ -72,7 +72,8 @@ jsconfig.json                              import aliases (@pages/...)
 
 ## Continuous integration
 
-GitHub Actions lints, runs the unit tests and runs the `@smoke` scenarios on every push and pull request. Every scenario runs on Mondays, or
+GitHub Actions lints, runs the unit tests and runs the `@smoke` scenarios on every push and pull request. Every
+scenario runs on Mondays, or
 when started by hand. The Cucumber HTML report is attached to every run, screenshots are attached on failure, and the
 full run publishes the [live Cucumber report](https://syed-ahamed-g-s-mohideen.github.io/cypress-bdd-pom-framework/) to
 GitHub Pages.
