@@ -7,10 +7,10 @@ Feature: Cart pricing and edits
         Given my cart holds:
             | <product> |
         When I set the quantity of "<product>" to <quantity>
-        Then the cart shows "<product>" with quantity <quantity>, price <price>, row total <total> and cart total <total>
+        Then the cart shows "<product>" with quantity <quantity>, price <price>, row total <sum> and cart total <sum>
 
         Examples:
-            | product        | price  | quantity | total  |
+            | product        | price  | quantity | sum    |
             | iphone X       | 100000 | 2        | 200000 |
             | Samsung Note 8 | 85000  | 3        | 255000 |
             | Nokia Edge     | 65000  | 2        | 130000 |
@@ -18,8 +18,8 @@ Feature: Cart pricing and edits
 
         @regression
         Examples: nothing of a product
-            | product  | price  | quantity | total |
-            | iphone X | 100000 | 0        | 0     |
+            | product  | price  | quantity | sum |
+            | iphone X | 100000 | 0        | 0   |
 
     @smoke @regression
     Scenario: Removing one phone updates the remaining items and total

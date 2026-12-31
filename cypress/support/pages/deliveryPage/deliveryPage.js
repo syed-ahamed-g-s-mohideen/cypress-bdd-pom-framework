@@ -15,8 +15,8 @@ class DeliveryPage {
      * @param {object} [config] - What to do.
      * @param {string} [config.search] - Types this into the empty country box and waits for the search to finish,
      *     without picking a suggestion.
-     * @param {string} [config.country] - The full country name, typed and then picked from the suggestions. `''`
-     *     empties the box.
+     * @param {string} [config.country] - The full country name, picked from the suggestions once all but its last
+     *     letter is set in the box and that letter is typed. `''` empties the box.
      * @param {boolean} [config.acceptTerms] - Whether the terms box ends up ticked.
      * @param {'open' | 'closed'} [config.termsDialog] - Opens the terms from their link, or closes them.
      * @param {boolean} [config.purchase] - Presses "Purchase" and waits for the confirmation.
