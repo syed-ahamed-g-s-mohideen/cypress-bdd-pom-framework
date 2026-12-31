@@ -1,26 +1,26 @@
 import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor';
 import registrationPage from '@pages/registrationPage/registrationPage.js';
+import { toOptions } from '@utils/tables.js';
 
-Given('I am on the registration page', () => registrationPage.open());
+/**
+ * Loads the registration page.
+ */
+Given('I am on the registration page', () => {
+    registrationPage.configureRegistration({ visit: true });
+});
 
+/**
+ * Fills in, sends or closes what a two column table names, with the options of `configureRegistration`.
+ * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Option names and values.
+ */
 When('I fill in the registration form:', (table) => {
-    registrationPage.fillForm(table.rowsHash());
+    registrationPage.configureRegistration(toOptions(table.rowsHash()));
 });
 
-When('I enter {string} into the {string} field and leave it', (value, field) => {
-    registrationPage.enterField(field, value);
-});
-
-When('I submit the registration form', () => registrationPage.submit());
-
-Then('I see the registration confirmation {string}', (message) => {
-    registrationPage.shouldConfirm(message);
-});
-
-Then('I see the validation error {string}', (message) => {
-    registrationPage.shouldShowValidationError(message);
-});
-
-Then('the {string} employment status is disabled', (status) => {
-    registrationPage.shouldHaveDisabledStatus(status);
+/**
+ * Checks what a two column table names, with the options of `checkRegistration`.
+ * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Option names and expected values.
+ */
+Then('the registration form shows:', (table) => {
+    registrationPage.checkRegistration(toOptions(table.rowsHash()));
 });

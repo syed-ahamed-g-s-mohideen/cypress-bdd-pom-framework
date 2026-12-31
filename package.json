@@ -16,7 +16,8 @@
     "cy:run": "cypress run --browser chrome",
     "cy:smoke": "npm run cy:run -- --expose tags=@smoke",
     "cy:regression": "npm run cy:run -- --expose tags=@regression",
-    "test": "npm run lint && npm run cy:run"
+    "test:unit": "node --test \"unit/**/*.test.js\"",
+    "test": "npm run lint && npm run test:unit && npm run cy:run"
   },
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^28.0.1",

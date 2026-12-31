@@ -10,6 +10,23 @@ import sonarjs from 'eslint-plugin-sonarjs';
 import unusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
 
+// A step definition needs a comment as much as a page object method does.
+const STEP_BLOCKS = 'ExpressionStatement > CallExpression[callee.name=/^(Given|When|Then)$/]';
+
+// Every way of writing a function or a class, so that none goes without a comment.
+const REQUIRE_JSDOC = {
+    require: {
+        ArrowFunctionExpression: true,
+        ClassDeclaration: true,
+        ClassExpression: true,
+        FunctionDeclaration: true,
+        FunctionExpression: true,
+        MethodDefinition: true,
+    },
+    checkConstructors: true,
+    exemptEmptyConstructors: false,
+};
+
 export default [
     { ignores: ['cypress/{downloads,reports,screenshots,videos}/'] },
     js.configs.recommended,
@@ -26,7 +43,9 @@ export default [
         },
         settings: {
             // Reads the import aliases from jsconfig.json.
-            'import-x/resolver-next': [createNodeResolver({ tsconfig: { configFile: join(import.meta.dirname, 'jsconfig.json') } })],
+            'import-x/resolver-next': [
+                createNodeResolver({ tsconfig: { configFile: join(import.meta.dirname, 'jsconfig.json') } }),
+            ],
             jsdoc: { preferredTypes: { Object: 'object' } },
         },
         rules: {
@@ -50,9 +69,10 @@ export default [
             'simple-import-sort/imports': 'error',
             'unused-imports/no-unused-imports': 'error',
 
+            'jsdoc/multiline-blocks': ['error', { noSingleLineBlocks: true, singleLineTags: [] }],
             'jsdoc/no-undefined-types': ['error', { definedTypes: ['Cypress', 'JQuery'] }],
             'jsdoc/require-description': 'error',
-            'jsdoc/require-jsdoc': ['error', { require: { ClassDeclaration: true, FunctionDeclaration: true, MethodDefinition: true }, checkConstructors: false }],
+            'jsdoc/require-jsdoc': ['error', REQUIRE_JSDOC],
             'jsdoc/tag-lines': ['error', 'never', { startLines: 0 }],
         },
     },
@@ -60,6 +80,7 @@ export default [
         // A step only names what happens. Browser commands belong to the page objects.
         files: ['cypress/support/step_definitions/**/*.js'],
         rules: {
+            'jsdoc/require-jsdoc': ['error', { ...REQUIRE_JSDOC, contexts: [STEP_BLOCKS] }],
             'no-restricted-globals': ['error', { name: 'cy', message: 'Call a page object instead.' }],
         },
     },

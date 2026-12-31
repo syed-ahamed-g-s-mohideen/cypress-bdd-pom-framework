@@ -5,7 +5,8 @@
         "moduleResolution": "bundler",
         "types": ["cypress"],
         "paths": {
-            "@pages/*": ["./cypress/support/pages/*"]
+            "@pages/*": ["./cypress/support/pages/*"],
+            "@utils/*": ["./cypress/support/utils/*"]
         }
     },
     "include": ["cypress/**/*.js", "*.js"]

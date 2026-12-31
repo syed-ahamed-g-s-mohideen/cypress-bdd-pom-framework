@@ -1,4 +1,5 @@
 export default {
+    cartPanel: 'table.table-hover',
     productRow: 'tbody tr:has(h4.media-heading)',
     productName: 'h4.media-heading',
     quantityInput: 'input[type="number"]',
