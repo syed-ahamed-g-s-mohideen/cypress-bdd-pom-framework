@@ -10,10 +10,10 @@ import sonarjs from 'eslint-plugin-sonarjs';
 import unusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
 
-// A step definition needs a comment as much as a page object method does.
+// Steps need JSDoc too.
 const STEP_BLOCKS = 'ExpressionStatement > CallExpression[callee.name=/^(Given|When|Then)$/]';
 
-// Every way of writing a function or a class, so that none goes without a comment.
+// Every function and class form.
 const REQUIRE_JSDOC = {
     require: {
         ArrowFunctionExpression: true,
@@ -42,7 +42,7 @@ export default [
             'unused-imports': unusedImports,
         },
         settings: {
-            // Reads the import aliases from jsconfig.json.
+            // Aliases from jsconfig.json.
             'import-x/resolver-next': [
                 createNodeResolver({ tsconfig: { configFile: join(import.meta.dirname, 'jsconfig.json') } }),
             ],
@@ -77,7 +77,7 @@ export default [
         },
     },
     {
-        // A step only names what happens. Browser commands belong to the page objects.
+        // Browser commands belong in page objects.
         files: ['cypress/support/step_definitions/**/*.js'],
         rules: {
             'jsdoc/require-jsdoc': ['error', { ...REQUIRE_JSDOC, contexts: [STEP_BLOCKS] }],

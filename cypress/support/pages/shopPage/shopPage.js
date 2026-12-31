@@ -1,21 +1,18 @@
 import cartSelectors from '@pages/cartPage/selectors.js';
-import { assertNoUnknownKeys } from '@utils/options.js';
+import { applyGiven, assertNoUnknownKeys } from '@utils/options.js';
 
 import selectors from './selectors.js';
 
 /**
- * The product list, with the cart button in the top bar.
+ * The shop page.
  */
 class ShopPage {
     /**
-     * Sets up the shop: loads it, adds products and presses the cart button, in that order. A key left out is left
-     * alone. The count on the cart button is verified after adding, and the cart view after opening it.
-     * @param {object} [config] - What to do.
-     * @param {boolean} [config.visit] - Loads the shop page first.
-     * @param {string[]} [config.add] - Names on the product cards, one press each. A name listed twice is added twice.
+     * Loads the shop, adds products and opens the cart, as asked.
+     * @param {object} [config] - Actions.
+     * @param {boolean} [config.visit] - Loads the page first.
+     * @param {string[]} [config.add] - Product names; repeats add again.
      * @param {boolean} [config.openCart] - Opens the cart.
-     * @returns {void}
-     * @throws {Error} When `add` is not a list of names, or on a key that is not listed here.
      * @example
      * shopPage.configureShop({ visit: true, add: ['iphone X', 'Blackberry'], openCart: true });
      */
@@ -38,12 +35,11 @@ class ShopPage {
     }
 
     /**
-     * Checks the product list as it is now. A key left out is not checked.
-     * @param {object} [expected] - What the shop should show.
-     * @param {boolean} [expected.listShown] - `true` when the product cards must be on screen.
-     * @param {Array<{name: string, price: string}>} [expected.products] - Every product card, in order.
-     * @param {number} [expected.cartCount] - The number on the cart button, which the delivery view has too.
-     * @returns {void}
+     * Checks the given values.
+     * @param {object} [expected] - Expected values.
+     * @param {true} [expected.listShown] - Cards are visible.
+     * @param {Array<{name: string, price: string}>} [expected.products] - All cards, in order.
+     * @param {number} [expected.cartCount] - Cart button number.
      * @example
      * shopPage.checkShop({ listShown: true, cartCount: 0 });
      */
@@ -52,24 +48,29 @@ class ShopPage {
         if (listShown) {
             cy.get(selectors.productCard).should('be.visible');
         }
-        if (products !== undefined) {
-            cy.get(selectors.productCard).should(($cards) => {
-                const actual = Array.from($cards, (card) => ({
-                    name: card.querySelector(selectors.productName).textContent.trim(),
-                    price: card.querySelector(selectors.productPrice).textContent.trim(),
-                }));
-                expect(actual).to.deep.equal(products);
-            });
-        }
-        if (cartCount !== undefined) {
-            this.#checkCartCount(cartCount);
-        }
+        applyGiven([
+            [products, (cards) => this.#checkProducts(cards)],
+            [cartCount, (count) => this.#checkCartCount(count)],
+        ]);
     }
 
     /**
-     * Presses "Add" on each product in turn and verifies that the cart button counted every press.
-     * @param {string[]} products - Names on the product cards.
-     * @returns {void}
+     * Checks every product card.
+     * @param {Array<{name: string, price: string}>} products - Expected, in order.
+     */
+    #checkProducts(products) {
+        cy.get(selectors.productCard).should(($cards) => {
+            const actual = Array.from($cards, (card) => ({
+                name: card.querySelector(selectors.productName).textContent.trim(),
+                price: card.querySelector(selectors.productPrice).textContent.trim(),
+            }));
+            expect(actual).to.deep.equal(products);
+        });
+    }
+
+    /**
+     * Adds products and checks the count.
+     * @param {string[]} products - Product names.
      */
     #addProducts(products) {
         cy.get(selectors.cartButton).invoke('text').then((text) => {
@@ -82,13 +83,12 @@ class ShopPage {
     }
 
     /**
-     * Checks the number on the cart button.
-     * @param {number} count - Expected number of items.
-     * @returns {void}
+     * Checks the cart button number.
+     * @param {number} count - Expected items.
      */
     #checkCartCount(count) {
         cy.get(selectors.cartButton).should(($button) => {
-            // The label ends in screen reader text, so only the number is compared.
+            // The label ends in screen reader text.
             const shown = /Checkout \(\s*(\d+)\s*\)/.exec($button.text())?.[1];
             expect(shown, 'count on the cart button').to.equal(String(count));
         });

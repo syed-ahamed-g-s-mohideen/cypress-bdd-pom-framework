@@ -1,4 +1,4 @@
-import { assertNoUnknownKeys } from '@utils/options.js';
+import { applyGiven, assertNoUnknownKeys, assertOneOf } from '@utils/options.js';
 import { exactText } from '@utils/text.js';
 
 import selectors from './selectors.js';
@@ -6,43 +6,30 @@ import selectors from './selectors.js';
 const TERMS_DIALOG_STATES = ['open', 'closed'];
 
 /**
- * The delivery form that places the order.
+ * The delivery form.
  */
 class DeliveryPage {
     /**
-     * Fills in the delivery form, in the order of the keys below. A key left out is left alone. Each step waits for
-     * what it produces.
-     * @param {object} [config] - What to do.
-     * @param {string} [config.search] - Types this into the empty country box and waits for the search to finish,
-     *     without picking a suggestion.
-     * @param {string} [config.country] - The full country name, picked from the suggestions once all but its last
-     *     letter is set in the box and that letter is typed. `''` empties the box.
-     * @param {boolean} [config.acceptTerms] - Whether the terms box ends up ticked.
-     * @param {'open' | 'closed'} [config.termsDialog] - Opens the terms from their link, or closes them.
-     * @param {boolean} [config.purchase] - Presses "Purchase" and waits for the confirmation.
+     * Applies the given settings to the form, in the order listed.
+     * @param {object} [config] - Actions.
+     * @param {string} [config.search] - Typed without picking.
+     * @param {string} [config.country] - Full name to pick; `''` empties.
+     * @param {boolean} [config.acceptTerms] - Terms box state.
+     * @param {'open' | 'closed'} [config.termsDialog] - Opens or closes the terms.
+     * @param {boolean} [config.purchase] - Places the order.
      * @param {boolean} [config.dismissConfirmation] - Closes the confirmation.
-     * @returns {void}
-     * @throws {Error} When `termsDialog` is not 'open' or 'closed', or on a key that is not listed here.
      * @example
      * deliveryPage.configureDelivery({ country: 'India', acceptTerms: true, purchase: true });
      */
     configureDelivery({ search, country, acceptTerms, termsDialog, purchase, dismissConfirmation, ...unknown } = {}) {
         assertNoUnknownKeys('configureDelivery', unknown);
-        if (termsDialog !== undefined && !TERMS_DIALOG_STATES.includes(termsDialog)) {
-            throw new Error(`configureDelivery: "termsDialog" must be 'open' or 'closed', got "${termsDialog}".`);
-        }
-        if (search !== undefined) {
-            this.#searchCountry(search);
-        }
-        if (country !== undefined) {
-            this.#configureCountry(country);
-        }
-        if (acceptTerms !== undefined) {
-            this.#configureTerms(acceptTerms);
-        }
-        if (termsDialog !== undefined) {
-            this.#configureTermsDialog(termsDialog);
-        }
+        assertOneOf('configureDelivery', 'termsDialog', termsDialog, TERMS_DIALOG_STATES);
+        applyGiven([
+            [search, (query) => this.#searchCountry(query)],
+            [country, (name) => this.#configureCountry(name)],
+            [acceptTerms, (accept) => this.#configureTerms(accept)],
+            [termsDialog, (state) => this.#configureTermsDialog(state)],
+        ]);
         if (purchase) {
             cy.get(selectors.purchaseButton).click();
             cy.get(selectors.successAlert).should('be.visible');
@@ -54,47 +41,63 @@ class DeliveryPage {
     }
 
     /**
-     * Checks the delivery form as it is now. A key left out is not checked.
-     * @param {object} [expected] - What the form should show.
-     * @param {string} [expected.country] - The value of the country box.
-     * @param {string[]} [expected.suggestions] - Every suggested country, in order. `[]` for none.
-     * @param {boolean} [expected.termsAccepted] - Whether the terms box is ticked.
-     * @param {'open' | 'closed'} [expected.termsDialog] - Whether the terms are on screen.
-     * @param {string | false} [expected.confirmation] - Text the order confirmation contains, or `false` for no
-     *     confirmation at all.
-     * @returns {void}
+     * Checks the given values.
+     * @param {object} [expected] - Expected values.
+     * @param {string} [expected.country] - Country box.
+     * @param {string[]} [expected.suggestions] - All suggestions, in order.
+     * @param {boolean} [expected.termsAccepted] - Terms box.
+     * @param {'open' | 'closed'} [expected.termsDialog] - Terms visibility.
+     * @param {string | false} [expected.confirmation] - Message text, or `false` for none.
      * @example
      * deliveryPage.checkDelivery({ country: 'India', termsAccepted: false, confirmation: false });
      */
     checkDelivery({ country, suggestions, termsAccepted, termsDialog, confirmation, ...unknown } = {}) {
         assertNoUnknownKeys('checkDelivery', unknown);
-        if (country !== undefined) {
-            cy.get(selectors.countryInput).should('have.value', country);
-        }
-        if (suggestions !== undefined) {
-            this.#checkSuggestions(suggestions);
-        }
-        if (termsAccepted !== undefined) {
-            cy.get(selectors.termsCheckbox).should(termsAccepted ? 'be.checked' : 'not.be.checked');
-        }
-        if (termsDialog === 'open') {
-            cy.get(selectors.termsDialog).should('be.visible').and('contain.text', 'Terms And Conditions');
-        }
-        if (termsDialog === 'closed') {
-            cy.get(selectors.termsDialog).should('not.exist');
-        }
-        if (confirmation === false) {
-            cy.get(selectors.purchaseButton).should('be.visible');
-            cy.get(selectors.successAlert).should('not.exist');
-        } else if (confirmation !== undefined) {
-            cy.get(selectors.successAlert).should('contain.text', confirmation);
+        assertOneOf('checkDelivery', 'termsDialog', termsDialog, TERMS_DIALOG_STATES);
+        applyGiven([
+            [country, (name) => cy.get(selectors.countryInput).should('have.value', name)],
+            [suggestions, (countries) => this.#checkSuggestions(countries)],
+            [termsAccepted, (accepted) => {
+                cy.get(selectors.termsCheckbox).should(accepted ? 'be.checked' : 'not.be.checked');
+            }],
+            [termsDialog, (state) => this.#checkTermsDialog(state)],
+            [confirmation, (text) => this.#checkConfirmation(text)],
+        ]);
+    }
+
+    /**
+     * Checks the terms dialog.
+     * @param {'open' | 'closed'} state - Expected state.
+     */
+    #checkTermsDialog(state) {
+        switch (state) {
+            case 'open':
+                cy.get(selectors.termsDialog).should('be.visible').and('contain.text', 'Terms And Conditions');
+                break;
+            case 'closed':
+                cy.get(selectors.termsDialog).should('not.exist');
+                break;
+            default:
+                break;
         }
     }
 
     /**
-     * Types into the country box and waits for the loading dots to come and go.
-     * @param {string} query - What to type.
-     * @returns {void}
+     * Checks the order confirmation.
+     * @param {string | false} text - Expected text, or `false` for none.
+     */
+    #checkConfirmation(text) {
+        if (text === false) {
+            cy.get(selectors.purchaseButton).should('be.visible');
+            cy.get(selectors.successAlert).should('not.exist');
+            return;
+        }
+        cy.get(selectors.successAlert).should('contain.text', text);
+    }
+
+    /**
+     * Types a query and waits out the search.
+     * @param {string} query - Search text.
      */
     #searchCountry(query) {
         cy.get(selectors.countryInput).clear();
@@ -104,17 +107,14 @@ class DeliveryPage {
     }
 
     /**
-     * Picks a country by its exact name, so that a name inside a longer one cannot be picked by mistake, and verifies
-     * that the list closes.
-     * @param {string} country - The full country name, or `''` to empty the box.
-     * @returns {void}
+     * Picks a country by exact name.
+     * @param {string} country - Full name; `''` empties.
      */
     #configureCountry(country) {
         if (country === '') {
             cy.get(selectors.countryInput).clear();
         } else {
-            // The shop starts a delayed search on every key, clearing included, and a late one reopens the list after a
-            // pick. So the box is set to all but the last letter and only that one is typed, which starts one search.
+            // Each key starts a delayed search that can reopen the list, so type only the last letter.
             cy.get(selectors.countryInput).invoke('val', country.slice(0, -1));
             cy.get(selectors.countryInput).type(country.slice(-1));
             cy.contains(selectors.countrySuggestion, exactText(country)).click();
@@ -124,14 +124,13 @@ class DeliveryPage {
     }
 
     /**
-     * Ticks or unticks the terms box, pressing it only when it is not already as asked.
-     * @param {boolean} accept - Whether the box should end up ticked.
-     * @returns {void}
+     * Sets the terms box.
+     * @param {boolean} accept - Wanted state.
      */
     #configureTerms(accept) {
         cy.get(selectors.termsCheckbox).then(($checkbox) => {
             if ($checkbox.prop('checked') !== accept) {
-                // The box is drawn on the label, whose middle is a link that opens the terms, so click its left edge.
+                // The label's middle is the terms link, so click its left edge.
                 cy.get(selectors.termsLabel).click('left');
             }
         });
@@ -139,9 +138,8 @@ class DeliveryPage {
     }
 
     /**
-     * Opens or closes the dialog with the terms.
-     * @param {'open' | 'closed'} state - The state to end up in.
-     * @returns {void}
+     * Opens or closes the terms.
+     * @param {'open' | 'closed'} state - Wanted state.
      */
     #configureTermsDialog(state) {
         if (state === 'open') {
@@ -154,9 +152,8 @@ class DeliveryPage {
     }
 
     /**
-     * Checks the list of suggested countries.
-     * @param {string[]} countries - Every expected suggestion, in order.
-     * @returns {void}
+     * Checks the suggestions.
+     * @param {string[]} countries - Expected, in order.
      */
     #checkSuggestions(countries) {
         if (countries.length === 0) {

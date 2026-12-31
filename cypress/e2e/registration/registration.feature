@@ -91,7 +91,7 @@ Feature: Shopper registration
         Then the registration form shows:
             | validationErrors |  |
 
-    # The form should be refused. This site takes it.
+    # Should be refused, but is accepted.
     @smoke @regression @known-defect
     Scenario: Known defect: a form without a name and an email is accepted
         Given I am on the registration page
@@ -100,7 +100,7 @@ Feature: Shopper registration
         Then the registration form shows:
             | confirmation | The Form has been submitted successfully! |
 
-    # An address without an @ cannot receive mail. This site takes it.
+    # An address without @ is accepted.
     @regression @known-defect
     Scenario: Known defect: a badly formed email is accepted
         Given I am on the registration page

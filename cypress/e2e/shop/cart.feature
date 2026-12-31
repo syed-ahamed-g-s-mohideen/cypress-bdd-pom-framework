@@ -49,7 +49,7 @@ Feature: Cart pricing and edits
             | product    | quantity | price | total  |
             | Nokia Edge | 2        | 65000 | 130000 |
 
-    # A row without a quantity should not be charged. This cart keeps charging the last one typed.
+    # An emptied quantity is still charged.
     @regression @known-defect
     Scenario: Known defect: an emptied quantity box is still charged
         Given my cart holds:
@@ -59,7 +59,7 @@ Feature: Cart pricing and edits
         When I empty the quantity box of "Samsung Note 8"
         Then the cart total is 255000
 
-    # A quantity below zero should be refused. This cart multiplies it, and owes the shopper money.
+    # A negative quantity gives a negative total.
     @regression @known-defect
     Scenario: Known defect: a negative quantity gives a negative total
         Given my cart holds:
@@ -67,7 +67,7 @@ Feature: Cart pricing and edits
         When I set the quantity of "Blackberry" to -2
         Then the cart shows "Blackberry" with quantity -2, price 50000, row total -100000 and cart total -100000
 
-    # A shop should keep the cart. This one loses it, and the scenario records that until it is fixed.
+    # The cart is lost on continue shopping.
     @regression @known-defect
     Scenario: Known defect: the cart is lost when the shopper continues shopping
         Given my cart holds:

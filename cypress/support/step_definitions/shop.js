@@ -9,7 +9,7 @@ Given('I am on the shop page', () => {
 });
 
 /**
- * Loads the shop, adds each product of a one column table and opens the cart.
+ * Fills and opens the cart.
  * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Product names.
  */
 Given('my cart holds:', (table) => {
@@ -17,39 +17,39 @@ Given('my cart holds:', (table) => {
 });
 
 /**
- * Adds one product on the shop page already open.
- * @param {string} product - The name on the product card.
+ * Adds one product.
+ * @param {string} product - Product name.
  */
 When('I add {string} to the cart', (product) => {
     shopPage.configureShop({ add: [product] });
 });
 
 /**
- * Opens the cart from the shop.
+ * Opens the cart.
  */
 When('I open the cart', () => {
     shopPage.configureShop({ openCart: true });
 });
 
 /**
- * Checks the product cards against a table with the columns name and price.
- * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Every card, in order.
+ * Checks the product cards.
+ * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Names and prices.
  */
 Then('the shop offers these products:', (table) => {
     shopPage.checkShop({ products: table.hashes() });
 });
 
 /**
- * Checks that the shop is shown, with a number on its cart button.
- * @param {number} count - Items in the cart.
+ * Checks the shop and cart count.
+ * @param {number} count - Cart items.
  */
 Then('I am back on the shop page with {int} items in the cart', (count) => {
     shopPage.checkShop({ listShown: true, cartCount: count });
 });
 
 /**
- * Checks the number on the cart button, wherever it is shown.
- * @param {number} count - Items in the cart.
+ * Checks the cart count.
+ * @param {number} count - Cart items.
  */
 Then('the cart button counts {int} items', (count) => {
     shopPage.checkShop({ cartCount: count });

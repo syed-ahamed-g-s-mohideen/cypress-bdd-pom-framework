@@ -4,12 +4,12 @@ import { after, before, describe, it } from 'node:test';
 import { exactText } from '../cypress/support/utils/text.js';
 
 describe('exactText', () => {
-    // Cypress is only there inside a test run, and the texts here need no escaping.
+    // Cypress exists only inside a test run.
     before(() => {
         /**
-         * Stands in for the escaping Cypress brings.
-         * @param {string} text - Text with nothing to escape.
-         * @returns {string} The same text.
+         * Stubs Cypress escaping.
+         * @param {string} text - Plain text.
+         * @returns {string} Unchanged.
          */
         const unchanged = (text) => text;
         globalThis.Cypress = { _: { escapeRegExp: unchanged } };

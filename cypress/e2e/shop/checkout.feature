@@ -23,7 +23,7 @@ Feature: Buying phones from the shop
         Then the delivery form shows:
             | confirmation | Thank you! Your order will be delivered in next few weeks |
 
-    # The order should wait for the terms. This shop takes it without them.
+    # Orders go through without the terms.
     @smoke @regression @known-defect
     Scenario: Known defect: an order is taken without accepting the terms
         Given I am checking out with these phones:
@@ -64,7 +64,7 @@ Feature: Buying phones from the shop
             | suggestions  |           |
             | confirmation | none      |
 
-    # Reading is not agreeing. Here the link to the terms also ticks the box.
+    # Opening the terms also accepts them.
     @regression @known-defect
     Scenario: Known defect: opening the terms accepts them
         Given I am checking out with these phones:
@@ -95,7 +95,7 @@ Feature: Buying phones from the shop
             | termsAccepted | no   |
             | confirmation  | none |
 
-    # Ordered phones should leave the cart. This shop keeps them there.
+    # Ordered phones stay in the cart.
     @regression @known-defect
     Scenario: Known defect: the ordered phones stay in the cart
         Given I am checking out with these phones:
@@ -112,7 +112,7 @@ Feature: Buying phones from the shop
             | confirmation | none |
         And the cart button counts 2 items
 
-    # An order needs somewhere to go. This shop takes it without a country.
+    # Orders go through without a country.
     @regression @known-defect
     Scenario: Known defect: an order is taken without a delivery country
         Given I am checking out with these phones:
@@ -123,7 +123,7 @@ Feature: Buying phones from the shop
         Then the delivery form shows:
             | confirmation | Thank you! Your order will be delivered in next few weeks |
 
-    # There is nothing to deliver. This shop takes the order anyway.
+    # An empty cart can be ordered.
     @regression @known-defect
     Scenario: Known defect: an order is taken for an empty cart
         Given I am on the shop page
