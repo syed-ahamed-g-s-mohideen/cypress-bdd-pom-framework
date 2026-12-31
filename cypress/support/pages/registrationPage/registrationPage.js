@@ -53,6 +53,12 @@ class RegistrationPage {
         cy.get(selectors.successAlert).should('contain.text', message);
     }
 
+    /** Checks that the form was not accepted. */
+    shouldNotConfirm() {
+        cy.get(selectors.submitButton).should('be.visible');
+        cy.get(selectors.successAlert).should('not.exist');
+    }
+
     /**
      * Checks that a validation error alert shows the expected message.
      * @param {string} message - Expected validation message.

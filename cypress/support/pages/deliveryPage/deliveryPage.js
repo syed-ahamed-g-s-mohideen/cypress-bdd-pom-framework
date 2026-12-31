@@ -15,12 +15,14 @@ class DeliveryPage {
     }
 
     /**
-     * Types a country into the delivery search box and waits for suggestions to finish loading.
+     * Types a country into the delivery search box and waits for the last answer about it. The loading picture can be
+     * gone before anyone sees it.
      * @param {string} country - The country name to search for.
      */
     searchCountry(country) {
+        cy.intercept({ method: 'GET', resourceType: 'xhr' }).as('countries');
         cy.get(selectors.countryInput).type(country);
-        cy.get(selectors.loadingSpinner).should('be.visible');
+        cy.wait('@countries');
         cy.get(selectors.loadingSpinner).should('not.exist');
     }
 

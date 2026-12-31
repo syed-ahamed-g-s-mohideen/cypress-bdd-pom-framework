@@ -24,6 +24,16 @@ Feature: Buying phones from the shop
         And I place the order
         Then I see the order confirmation "Thank you! Your order will be delivered in next few weeks"
 
+    # The order should wait for the terms. This shop takes it without them.
+    @smoke @regression @known-defect
+    Scenario: Known defect: an order is taken without accepting the terms
+        Given my cart holds:
+            | iphone X |
+        When I check out
+        And I choose "India" as the delivery country
+        And I place the order
+        Then I see the order confirmation "Thank you! Your order will be delivered in next few weeks"
+
     @smoke @regression
     Scenario: An unsupported delivery country is not offered
         Given my cart holds:
