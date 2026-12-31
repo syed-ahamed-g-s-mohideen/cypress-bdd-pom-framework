@@ -53,6 +53,7 @@ class DeliveryPage {
      */
     checkDelivery({ country, suggestions, termsAccepted, termsDialog, confirmation, ...unknown } = {}) {
         assertNoUnknownKeys('checkDelivery', unknown);
+        assertOneOf('checkDelivery', 'termsDialog', termsDialog, TERMS_DIALOG_STATES);
         applyGiven([
             [country, (name) => cy.get(selectors.countryInput).should('have.value', name)],
             [suggestions, (countries) => this.#checkSuggestions(countries)],

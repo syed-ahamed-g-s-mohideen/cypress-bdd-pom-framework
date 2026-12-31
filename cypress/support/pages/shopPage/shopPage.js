@@ -37,7 +37,7 @@ class ShopPage {
     /**
      * Checks the given values.
      * @param {object} [expected] - Expected values.
-     * @param {boolean} [expected.listShown] - Cards are visible.
+     * @param {true} [expected.listShown] - Cards are visible.
      * @param {Array<{name: string, price: string}>} [expected.products] - All cards, in order.
      * @param {number} [expected.cartCount] - Cart button number.
      * @example
