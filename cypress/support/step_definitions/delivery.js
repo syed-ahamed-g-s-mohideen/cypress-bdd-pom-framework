@@ -5,7 +5,7 @@ import shopPage from '@pages/shopPage/shopPage.js';
 import { toOptions } from '@utils/tables.js';
 
 /**
- * Loads the shop, adds each phone of a one column table, and goes on through the cart to the delivery form.
+ * Adds phones and checks out.
  * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Product names.
  */
 Given('I am checking out with these phones:', (table) => {
@@ -14,16 +14,16 @@ Given('I am checking out with these phones:', (table) => {
 });
 
 /**
- * Fills in, presses or closes what a two column table names, with the options of `configureDelivery`.
- * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Option names and values.
+ * Applies `configureDelivery` options.
+ * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Option rows.
  */
 When('I fill in the delivery form:', (table) => {
     deliveryPage.configureDelivery(toOptions(table.rowsHash()));
 });
 
 /**
- * Checks what a two column table names, with the options of `checkDelivery`.
- * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Option names and expected values.
+ * Applies `checkDelivery` options.
+ * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Expected rows.
  */
 Then('the delivery form shows:', (table) => {
     deliveryPage.checkDelivery(toOptions(table.rowsHash()));

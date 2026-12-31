@@ -1,8 +1,7 @@
 /**
- * Replaces the text of a box and verifies what it then holds.
- * @param {() => Cypress.Chainable<JQuery<HTMLElement>>} getBox - Finds the box, afresh for each command.
- * @param {string} value - Text to type, or `''` to leave the box empty.
- * @returns {void}
+ * Replaces a box's text and verifies it.
+ * @param {() => Cypress.Chainable<JQuery<HTMLElement>>} getBox - Re-queries the box.
+ * @param {string} value - Text; `''` empties.
  */
 export function replaceText(getBox, value) {
     getBox().clear();

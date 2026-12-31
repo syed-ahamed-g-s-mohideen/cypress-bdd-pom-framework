@@ -10,16 +10,16 @@ Given('I am on the registration page', () => {
 });
 
 /**
- * Fills in, sends or closes what a two column table names, with the options of `configureRegistration`.
- * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Option names and values.
+ * Applies `configureRegistration` options.
+ * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Option rows.
  */
 When('I fill in the registration form:', (table) => {
     registrationPage.configureRegistration(toOptions(table.rowsHash()));
 });
 
 /**
- * Checks what a two column table names, with the options of `checkRegistration`.
- * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Option names and expected values.
+ * Applies `checkRegistration` options.
+ * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Expected rows.
  */
 Then('the registration form shows:', (table) => {
     registrationPage.checkRegistration(toOptions(table.rowsHash()));

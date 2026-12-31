@@ -1,7 +1,7 @@
 Feature: Product catalogue
     A shopper sees four phones, and pays for them what the cart says.
 
-    # The cards show dollars and the cart charges rupees, so a shopper cannot know the price before adding.
+    # Cards show dollars, the cart charges rupees.
     @regression @known-defect
     Scenario: Known defect: every phone is offered at a price the cart does not charge
         Given I am on the shop page
