@@ -10,10 +10,10 @@ and delivery, and shopper registration. No account or key is needed.
 ## What is covered
 
 - `cypress/e2e/shop/cart.feature` — quantity recalculations (`Scenario Outline`), item removal with multi-column data
-  tables, empty-cart totals and continuing shopping.
+  tables and empty-cart totals.
 - `cypress/e2e/shop/checkout.feature` — cart quantities, unit prices and totals, placing a delivery order, and
   unsupported delivery countries.
-- `cypress/e2e/registration/registration.feature` — shopper registration, validation errors (`Scenario Outline`) and
+- `cypress/e2e/registration/registration.feature` — shopper registration, validation messages (`Scenario Outline`) and
   disabled employment options.
 
 ## Tools
@@ -37,7 +37,7 @@ npm run cy:run          # every scenario, headless
 | `npm run cy:open` | opens Cypress, to pick a feature and watch it |
 | `npm run cy:smoke` | scenarios tagged `@smoke` |
 | `npm run cy:regression` | scenarios tagged `@regression` |
-| `npm run cy:run -- --expose tags="not @smoke"` | any Cucumber tag expression |
+| `npm run cy:run -- --expose tags="not @smoke"` | any Cucumber tag expression, such as `@known-defect` |
 | `npm run lint` | checks the code |
 | `npm test` | lint, then every scenario |
 
@@ -69,6 +69,11 @@ GitHub Pages.
 
 ## Limits
 
-The shop belongs to someone else. When it is down or changes, the tests fail. Its delivery form also submits without
-requiring the terms checkbox to be ticked, so checkout negative coverage checks unsupported delivery countries while
-form validation refusals live in `registration.feature`.
+The shop belongs to someone else. When it is down or changes, the tests fail.
+
+It also does three things that a real shop should not. Each has a scenario named "Known defect" and tagged
+`@known-defect`, which passes while the fault is there and fails once it is fixed:
+
+- An order is taken without accepting the terms.
+- The cart is lost when the shopper continues shopping.
+- A registration form without a name and an email is accepted.

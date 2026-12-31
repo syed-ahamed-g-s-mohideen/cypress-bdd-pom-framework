@@ -1,6 +1,6 @@
 Feature: Cart pricing and edits
-    Shoppers can change quantities, remove items or return to the shop, and the
-    cart recalculates row subtotals and the grand total immediately.
+    Shoppers can change quantities and remove items, and the cart recalculates
+    row subtotals and the grand total immediately.
 
     @smoke @regression
     Scenario Outline: Changing a product's quantity recalculates its row total and the cart total
@@ -39,8 +39,9 @@ Feature: Cart pricing and edits
         Then the cart is empty
         And the cart total is 0
 
-    @regression
-    Scenario: Continuing shopping clears the cart and returns to the shop
+    # A shop should keep the cart. This one loses it, and the scenario records that until it is fixed.
+    @regression @known-defect
+    Scenario: Known defect: the cart is lost when the shopper continues shopping
         Given I have added "Nokia Edge" to the cart
         When I open the cart
         And I continue shopping
