@@ -55,7 +55,7 @@ cypress/
   support/pages/<name>Page/<name>Page.js   what a user can do and see on one page
   support/pages/<name>Page/selectors.js    where its elements are
   support/utils/                           helpers that belong to no page: amounts, forms, text, options, tables
-unit/                                      unit tests of those helpers
+unit/                                      unit tests of the helpers that need no browser
 cypress.config.js                          Cypress, the preprocessor and esbuild
 jsconfig.json                              import aliases (@pages/...)
 ```
