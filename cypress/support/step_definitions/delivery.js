@@ -1,14 +1,19 @@
 import { Then, When } from '@badeball/cypress-cucumber-preprocessor';
 import deliveryPage from '@pages/deliveryPage/deliveryPage.js';
+import { toOptions } from '@utils/tables.js';
 
-When('I choose {string} as the delivery country', (country) => deliveryPage.chooseCountry(country));
+/**
+ * Fills in, presses or closes what a two column table names, with the options of `configureDelivery`.
+ * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Option names and values.
+ */
+When('I fill in the delivery form:', (table) => {
+    deliveryPage.configureDelivery(toOptions(table.rowsHash()));
+});
 
-When('I search for {string} as the delivery country', (country) => deliveryPage.searchCountry(country));
-
-When('I accept the terms and conditions', () => deliveryPage.acceptTerms());
-
-When('I place the order', () => deliveryPage.purchase());
-
-Then('I see the order confirmation {string}', (message) => deliveryPage.shouldConfirm(message));
-
-Then('no delivery country suggestions are shown', () => deliveryPage.shouldOfferNoCountries());
+/**
+ * Checks what a two column table names, with the options of `checkDelivery`.
+ * @param {import('@badeball/cypress-cucumber-preprocessor').DataTable} table - Option names and expected values.
+ */
+Then('the delivery form shows:', (table) => {
+    deliveryPage.checkDelivery(toOptions(table.rowsHash()));
+});

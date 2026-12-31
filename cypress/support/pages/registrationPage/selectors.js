@@ -1,10 +1,15 @@
 export default {
     nameInput: 'form input[name="name"]',
     emailInput: 'form input[name="email"]',
+    passwordInput: '#exampleInputPassword1',
+    iceCreamCheckbox: '#exampleCheck1',
+    dateOfBirthInput: 'form input[name="bday"]',
+    mirroredNameInput: 'input[name="name"]:not(form input)',
     genderSelect: '#exampleFormControlSelect1',
     statusOption: '.form-check-inline',
     radioInput: 'input[type="radio"]',
     submitButton: 'form input[type="submit"]',
     validationAlert: '.alert-danger',
     successAlert: '.alert-success',
+    dismissAlert: '.alert-success .close',
 };
