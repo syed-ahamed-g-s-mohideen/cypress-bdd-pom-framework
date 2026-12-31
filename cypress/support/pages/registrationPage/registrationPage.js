@@ -1,3 +1,4 @@
+import { replaceText } from '@utils/forms.js';
 import { assertNoUnknownKeys } from '@utils/options.js';
 
 import selectors from './selectors.js';
@@ -151,18 +152,14 @@ class RegistrationPage {
     }
 
     /**
-     * Replaces the text of a box, leaves it, and verifies what it holds.
+     * Replaces the text of a box and leaves it, which is when the form judges it.
      * @param {string} selector - The box.
      * @param {string} value - Text to type, or `''` to leave the box empty.
      * @returns {void}
      */
     #configureText(selector, value) {
-        cy.get(selector).clear();
-        if (value !== '') {
-            cy.get(selector).type(value);
-        }
+        replaceText(() => cy.get(selector), value);
         cy.get(selector).blur();
-        cy.get(selector).should('have.value', value);
     }
 
     /**

@@ -43,7 +43,9 @@ export default [
         },
         settings: {
             // Reads the import aliases from jsconfig.json.
-            'import-x/resolver-next': [createNodeResolver({ tsconfig: { configFile: join(import.meta.dirname, 'jsconfig.json') } })],
+            'import-x/resolver-next': [
+                createNodeResolver({ tsconfig: { configFile: join(import.meta.dirname, 'jsconfig.json') } }),
+            ],
             jsdoc: { preferredTypes: { Object: 'object' } },
         },
         rules: {

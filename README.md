@@ -4,7 +4,7 @@
 
 End-to-end tests written as Cucumber features and run by Cypress, with page objects for everything that touches the
 browser. They document the business rules of the public
-[ProtoCommerce practice shop](https://rahulshettyacademy.com/angularpractice/shop) — cart pricing and edits, checkout
+[ProtoCommerce practice shop](https://rahulshettyacademy.com/angularpractice/shop): cart pricing and edits, checkout
 and delivery, and shopper registration. No account or key is needed.
 
 ## What is covered
@@ -40,7 +40,8 @@ npm run cy:run          # every scenario, headless
 | `npm run cy:regression` | scenarios tagged `@regression` |
 | `npm run cy:run -- --expose tags="not @smoke"` | any Cucumber tag expression, such as `@known-defect` |
 | `npm run lint` | checks the code |
-| `npm test` | lint, then every scenario |
+| `npm run test:unit` | unit tests of the helpers, with the Node test runner |
+| `npm test` | lint, unit tests, then every scenario |
 
 Each run writes a Cucumber report to `cypress/reports/cucumber.html`. The latest published run is available as a
 [live Cucumber report](https://syed-ahamed-g-s-mohideen.github.io/cypress-bdd-pom-framework/).
@@ -53,7 +54,8 @@ cypress/
   support/step_definitions/<page>.js       one short function per step, calling a page object
   support/pages/<name>Page/<name>Page.js   what a user can do and see on one page
   support/pages/<name>Page/selectors.js    where its elements are
-  support/utils/                           helpers that belong to no page: amounts, text, options, feature tables
+  support/utils/                           helpers that belong to no page: amounts, forms, text, options, tables
+unit/                                      unit tests of those helpers
 cypress.config.js                          Cypress, the preprocessor and esbuild
 jsconfig.json                              import aliases (@pages/...)
 ```
@@ -70,7 +72,7 @@ jsconfig.json                              import aliases (@pages/...)
 
 ## Continuous integration
 
-GitHub Actions lints and runs the `@smoke` scenarios on every push and pull request. Every scenario runs on Mondays, or
+GitHub Actions lints, runs the unit tests and runs the `@smoke` scenarios on every push and pull request. Every scenario runs on Mondays, or
 when started by hand. The Cucumber HTML report is attached to every run, screenshots are attached on failure, and the
 full run publishes the [live Cucumber report](https://syed-ahamed-g-s-mohideen.github.io/cypress-bdd-pom-framework/) to
 GitHub Pages.

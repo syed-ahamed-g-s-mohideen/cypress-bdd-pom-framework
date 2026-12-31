@@ -13,11 +13,10 @@ Feature: Buying phones from the shop
 
     @smoke @regression
     Scenario: The shopper orders the phones for delivery
-        Given my cart holds:
+        Given I am checking out with these phones:
             | iphone X       |
             | Samsung Note 8 |
-        When I check out
-        And I fill in the delivery form:
+        When I fill in the delivery form:
             | country     | India |
             | acceptTerms | yes   |
             | purchase    | yes   |
@@ -27,10 +26,9 @@ Feature: Buying phones from the shop
     # The order should wait for the terms. This shop takes it without them.
     @smoke @regression @known-defect
     Scenario: Known defect: an order is taken without accepting the terms
-        Given my cart holds:
+        Given I am checking out with these phones:
             | iphone X |
-        When I check out
-        And I fill in the delivery form:
+        When I fill in the delivery form:
             | country  | India |
             | purchase | yes   |
         Then the delivery form shows:
@@ -38,31 +36,28 @@ Feature: Buying phones from the shop
 
     @smoke @regression
     Scenario: An unsupported delivery country is not offered
-        Given my cart holds:
+        Given I am checking out with these phones:
             | iphone X       |
             | Samsung Note 8 |
-        When I check out
-        And I fill in the delivery form:
+        When I fill in the delivery form:
             | search | Atlantis |
         Then the delivery form shows:
             | suggestions |  |
 
     @regression
     Scenario: Part of a name suggests every country that contains it
-        Given my cart holds:
+        Given I am checking out with these phones:
             | iphone X |
-        When I check out
-        And I fill in the delivery form:
+        When I fill in the delivery form:
             | search | IND |
         Then the delivery form shows:
             | suggestions | India, Indonesia |
 
     @regression
     Scenario: Picking a suggestion fills the box and closes the list
-        Given my cart holds:
+        Given I am checking out with these phones:
             | Nokia Edge |
-        When I check out
-        And I fill in the delivery form:
+        When I fill in the delivery form:
             | country | Indonesia |
         Then the delivery form shows:
             | country      | Indonesia |
@@ -72,9 +67,8 @@ Feature: Buying phones from the shop
     # Reading is not agreeing. Here the link to the terms also ticks the box.
     @regression @known-defect
     Scenario: Known defect: opening the terms accepts them
-        Given my cart holds:
+        Given I am checking out with these phones:
             | Blackberry |
-        When I check out
         Then the delivery form shows:
             | termsAccepted | no |
         When I fill in the delivery form:
@@ -89,10 +83,9 @@ Feature: Buying phones from the shop
 
     @regression
     Scenario: The terms can be accepted and then withdrawn
-        Given my cart holds:
+        Given I am checking out with these phones:
             | Blackberry |
-        When I check out
-        And I fill in the delivery form:
+        When I fill in the delivery form:
             | acceptTerms | yes |
         Then the delivery form shows:
             | termsAccepted | yes |
@@ -105,11 +98,10 @@ Feature: Buying phones from the shop
     # Ordered phones should leave the cart. This shop keeps them there.
     @regression @known-defect
     Scenario: Known defect: the ordered phones stay in the cart
-        Given my cart holds:
+        Given I am checking out with these phones:
             | iphone X       |
             | Samsung Note 8 |
-        When I check out
-        And I fill in the delivery form:
+        When I fill in the delivery form:
             | country     | India |
             | acceptTerms | yes   |
             | purchase    | yes   |
@@ -123,10 +115,9 @@ Feature: Buying phones from the shop
     # An order needs somewhere to go. This shop takes it without a country.
     @regression @known-defect
     Scenario: Known defect: an order is taken without a delivery country
-        Given my cart holds:
+        Given I am checking out with these phones:
             | iphone X |
-        When I check out
-        And I fill in the delivery form:
+        When I fill in the delivery form:
             | acceptTerms | yes |
             | purchase    | yes |
         Then the delivery form shows:

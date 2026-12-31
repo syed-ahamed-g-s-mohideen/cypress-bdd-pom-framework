@@ -89,7 +89,8 @@ class ShopPage {
     #checkCartCount(count) {
         cy.get(selectors.cartButton).should(($button) => {
             // The label ends in screen reader text, so only the number is compared.
-            expect(/Checkout \(\s*(\d+)\s*\)/.exec($button.text())?.[1], 'count on the cart button').to.equal(String(count));
+            const shown = /Checkout \(\s*(\d+)\s*\)/.exec($button.text())?.[1];
+            expect(shown, 'count on the cart button').to.equal(String(count));
         });
     }
 }

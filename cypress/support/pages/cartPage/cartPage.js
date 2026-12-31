@@ -1,5 +1,6 @@
 import shopSelectors from '@pages/shopPage/selectors.js';
 import { parseAmount } from '@utils/amounts.js';
+import { replaceText } from '@utils/forms.js';
 import { assertNoUnknownKeys } from '@utils/options.js';
 
 import selectors from './selectors.js';
@@ -27,14 +28,20 @@ class CartPage {
         assertNoUnknownKeys('configureCart', unknown);
         Object.entries(quantities).forEach(([product, quantity]) => {
             if (quantity !== '' && !Number.isInteger(quantity)) {
-                throw new Error(`configureCart: quantity of "${product}" must be a whole number or '', got ${quantity}.`);
+                const refused = `quantity of "${product}" must be a whole number or '', got ${quantity}.`;
+                throw new Error(`configureCart: ${refused}`);
             }
         });
         if (leave !== undefined && !LEAVE_BY.includes(leave)) {
             throw new Error(`configureCart: "leave" must be one of ${LEAVE_BY.join(', ')}, got "${leave}".`);
         }
 
-        Object.entries(quantities).forEach(([product, quantity]) => this.#configureQuantity(product, quantity));
+        Object.entries(quantities).forEach(([product, quantity]) => {
+            replaceText(
+                () => cy.contains(selectors.productRow, product).find(selectors.quantityInput),
+                String(quantity),
+            );
+        });
         remove.forEach((product) => this.#removeProduct(product));
         if (leave !== undefined) {
             this.#leaveCart(leave);
@@ -47,8 +54,8 @@ class CartPage {
      * @param {object} [expected] - What the cart should show.
      * @param {Array<{product: string, quantity: number, price: number, total: number}>} [expected.items] - Every row,
      *     in order.
-     * @param {Array<{product: string, quantity?: number, price?: number, total?: number}>} [expected.rows] - Some of the
-     *     rows, each with the values that matter.
+     * @param {Array<{product: string, quantity?: number, price?: number, total?: number}>} [expected.rows] - Some
+     *     of the rows, each with the values that matter.
      * @param {number} [expected.total] - The grand total.
      * @returns {void}
      * @example
@@ -95,20 +102,6 @@ class CartPage {
             price: parseAmount(row.querySelector(selectors.unitPrice).textContent),
             total: parseAmount(row.querySelector(selectors.rowTotal).textContent),
         }));
-    }
-
-    /**
-     * Types a quantity into a product's box and verifies what the box then holds.
-     * @param {string} product - The product name.
-     * @param {number | ''} quantity - The new quantity, or `''` to leave the box empty.
-     * @returns {void}
-     */
-    #configureQuantity(product, quantity) {
-        cy.contains(selectors.productRow, product).find(selectors.quantityInput).clear();
-        if (quantity !== '') {
-            cy.contains(selectors.productRow, product).find(selectors.quantityInput).type(String(quantity));
-        }
-        cy.contains(selectors.productRow, product).find(selectors.quantityInput).should('have.value', String(quantity));
     }
 
     /**

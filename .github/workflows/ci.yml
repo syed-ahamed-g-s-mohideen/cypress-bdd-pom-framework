@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
     lint:
-        name: Lint
+        name: Lint and unit tests
         runs-on: ubuntu-latest
         timeout-minutes: 10
         env:
@@ -31,6 +31,7 @@ jobs:
                   cache: npm
             - run: npm ci
             - run: npm run lint
+            - run: npm run test:unit
 
     smoke:
         name: Cypress smoke
