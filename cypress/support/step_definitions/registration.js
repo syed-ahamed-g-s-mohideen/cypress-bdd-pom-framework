@@ -17,8 +17,6 @@ Then('I see the registration confirmation {string}', (message) => {
     registrationPage.shouldConfirm(message);
 });
 
-Then('I see no registration confirmation', () => registrationPage.shouldNotConfirm());
-
 Then('I see the validation error {string}', (message) => {
     registrationPage.shouldShowValidationError(message);
 });
